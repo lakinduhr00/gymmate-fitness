@@ -1,0 +1,24 @@
+GymMate body check-in and AI
+
+Open More > Body check-in, enter weight, waist, sleep and recovery, then save.
+Enable automatic adjustments to adapt the next session from logged workouts
+and recovery. High fatigue or less than 6 hours of sleep schedules rest.
+Moderate fatigue or less than 7 hours reduces the number of sets.
+Photo uploads are optional and stored on the device. They cannot reliably
+measure body fat. An AI review sends the selected summary and, only with
+your explicit choice, the latest photo to OpenAI. API usage may cost money.
+
+The static GitHub Pages version cannot run the AI server. To try the optional
+AI integration locally, install Node.js 18 or newer, provide your own
+OPENAI_API_KEY environment variable and run:
+
+    node server.mjs
+
+Open http://127.0.0.1:8787 on the same computer. You may set OPENAI_MODEL
+to a vision-capable model available to your API account. The default is
+gpt-4.1-mini. Never put an API key in app.js or upload it to GitHub.
+
+Remote iPhone AI use requires a separately hosted application server with
+appropriate managed access and an OpenAI API account. GitHub Pages alone
+provides the static app and local schedule adjustments. The API integration
+has not been verified against a live account.
