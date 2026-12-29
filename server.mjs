@@ -32,4 +32,5 @@ const server=http.createServer(async(req,res)=>{
   res.end(req.method==='HEAD'?undefined:body);
  }catch{if(!res.headersSent)json(res,500,{error:'Request failed'});else res.end()}
 });
-server.listen(Number(process.env.PORT||8787),'127.0.0.1',()=>console.log('GymMate running on http://127.0.0.1:'+(process.env.PORT||8787)));
+const host=process.env.RENDER?'0.0.0.0':'127.0.0.1';
+server.listen(Number(process.env.PORT||8787),host,()=>console.log('GymMate listening on port '+(process.env.PORT||8787)));
